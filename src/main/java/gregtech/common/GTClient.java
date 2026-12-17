@@ -69,6 +69,7 @@ import gregtech.api.GregTechAPI;
 import gregtech.api.covers.CoverRegistry;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
+import gregtech.api.enums.MaterialIconOverrides;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.MetaTileEntityIDs;
 import gregtech.api.enums.Mods;
@@ -206,6 +207,7 @@ public class GTClient extends GTProxy {
         mPreference = new GTClientPreference();
         cameraViewportManager = new CameraViewportClientManager();
         Materials.initClient();
+        GregTechAPI.sGTItemIconload.add(MaterialIconOverrides::loadItemIcons);
 
         ClientCommandHandler.instance.registerCommand(new GTPowerfailCommandClient());
         ClientCommandHandler.instance.registerCommand(new PowerGogglesCommand());

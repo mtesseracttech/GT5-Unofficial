@@ -12,6 +12,7 @@ import net.minecraft.util.IIcon;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtech.api.GregTechAPI;
+import gregtech.api.enums.MaterialIconOverrides;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.interfaces.IIconContainer;
@@ -58,6 +59,7 @@ public abstract class MetaGeneratedItemX01 extends MetaGeneratedItem {
             Materials tMaterial = GregTechAPI.sGeneratedMaterials[i];
             if (tMaterial == null) continue;
             if (mPrefix.doGenerateItem(tMaterial)) {
+                MaterialIconOverrides.trackItemIcon(tMaterial, mIconSetIndex);
                 ItemStack tStack = new ItemStack(this, 1, i);
                 GTLanguageManager.addStringLocalization(
                     getUnlocalizedName(tStack) + ".name",
@@ -119,7 +121,7 @@ public abstract class MetaGeneratedItemX01 extends MetaGeneratedItem {
     }
 
     public IIconContainer getIconContainer(int aMetaData, Materials aMaterial) {
-        return aMaterial.mIconSet.mTextures[mIconSetIndex];
+        return MaterialIconOverrides.getItemIcon(aMaterial, mIconSetIndex);
     }
 
     /* ---------- INTERNAL OVERRIDES ---------- */

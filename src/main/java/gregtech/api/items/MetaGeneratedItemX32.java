@@ -16,6 +16,7 @@ import org.jetbrains.annotations.Nullable;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtech.api.GregTechAPI;
+import gregtech.api.enums.MaterialIconOverrides;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.interfaces.IIconContainer;
@@ -60,6 +61,7 @@ public abstract class MetaGeneratedItemX32 extends MetaGeneratedItem {
             Materials tMaterial = GregTechAPI.sGeneratedMaterials[i % 1000];
             if (tMaterial == null) continue;
             if (doesMaterialAllowGeneration(tPrefix, tMaterial)) {
+                MaterialIconOverrides.trackItemIcon(tMaterial, tPrefix.getTextureIndex());
                 ItemStack tStack = new ItemStack(this, 1, i);
                 if (tPrefix.isUnifiable()) {
                     GTOreDictUnificator.add(tPrefix, tMaterial, tStack);
@@ -114,7 +116,7 @@ public abstract class MetaGeneratedItemX32 extends MetaGeneratedItem {
     public final IIconContainer getIconContainer(int aMetaData, Materials aMaterial) {
         final OrePrefixes prefixes = getOrePrefix(aMetaData);
         return prefixes != null && prefixes.getTextureIndex() >= 0
-            ? aMaterial.mIconSet.mTextures[prefixes.getTextureIndex()]
+            ? MaterialIconOverrides.getItemIcon(aMaterial, prefixes.getTextureIndex())
             : null;
     }
 
